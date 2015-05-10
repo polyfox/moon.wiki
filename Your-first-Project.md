@@ -35,6 +35,7 @@ Assuming all went well in the world and your house didn't explode because of a r
 
 ## But wait I WANT COLOR
 You can have color, by passing a 5th parameter to Font.
+
 in `scripts/load.rb` 
 ```ruby
 def step(engine, delta)
