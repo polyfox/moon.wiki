@@ -1,5 +1,6 @@
 # Getting Started
 This small guide will get you started creating a Moon Project.
+
 tl;dr [Sample Project](https://github.com/polyfox/moon-sample-project)
 
 ## Some boilerplate
