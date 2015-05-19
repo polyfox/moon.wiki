@@ -43,6 +43,6 @@ def step(engine, delta)
 end
 ```
 
-Now you must be screaming, "WHERE IS `Moon::Color`?" the answer, there is none, there will never be one, get used to it; Vector4 is your new Color.
+Now you must be screaming, "WHERE IS `Moon::Color`?" the answer, there is none, there will never be one, get used to it; `Moon::Vector4` is now your `Moon::Color`.
 
 Congrats you now have a `Goodbye World` program in Moon.
