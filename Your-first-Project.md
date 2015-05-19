@@ -1,9 +1,8 @@
-# Your first Project
 ~~Hello~~ Goodbye World, because Hello is overrated, you'll be creating a simple `Goodbye World`.
 
 Though you'll need a font first, sorry, we (well mostly IceDragon) forgot to package a font with Moon.
 
-From this point on, its assumed you'll be using `moon-player` to run and your projects.
+From this point on, its assumed you'll be using `moon-player` to run and test your projects.
 
 First up you'll need a font, go swipe one off the interwebs, or just grab one from your local font directory or something.
 
