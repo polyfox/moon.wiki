@@ -41,8 +41,11 @@ engine.setup
 
 This will smash a few heads, roll a few dies, and magically obtain the black arts known as an OpenGL context for you, while somehow speaking to your somewhat broken Display Server (X11 I'm looking at you).
 
-You can now do other things, such as chasing gophers around your yard, or blowing bubbles while sitting on a mountain, before finally calling the `Engine#main`, at this point, YOU HAVE FORFEITED ALL CONTROL TO MOON.
-tl;dr You are now at the mercy of the Engine.
+You can now do other things, such as chasing gophers around your yard, or blowing bubbles while sitting on a mountain, before finally calling the `Engine#main`, at this point:
+ 
+~~YOU HAVE FORFEITED ALL CONTROL TO MOON~~ Given control to Moon
+
+~~tl;dr You are now at the mercy of Moon.~~
 
 ```ruby
 engine.main
