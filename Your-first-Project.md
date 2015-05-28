@@ -1,3 +1,4 @@
+# Your first Project
 ~~Hello~~ Goodbye World, because Hello is overrated, you'll be creating a simple `Goodbye World`.
 
 Though you'll need a font first, sorry, we (well mostly IceDragon) forgot to package a font with Moon.
