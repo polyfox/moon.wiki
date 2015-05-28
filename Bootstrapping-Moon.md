@@ -1,3 +1,4 @@
+# Bootstrapping
 If you want just a bit more control over moon, or you added some fancy extensions that need to be loaded, before, during or after Moon's regular bootstrapping, you may just want to write one yourself.
 
 If you've read the Getting Started, you'll know that moon is a glorified mruby interpreter.
