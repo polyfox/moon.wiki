@@ -16,34 +16,64 @@ font = Moon::Font.new(filename, size)
 font = Moon::Font.new('resources/fonts/Arial.ttf', 18)
 ```
 
-Customarily, you'll put all assets/resources in `resources/` in a proper directory, but thats just us, feel free to go crazy with `uber-tastic-place-to-store-my-assets/things-that-go-on-the-screen/Arial.ttf`, I ain't stopping you.
+Customarily, you'll put all assets/resources in `resources/` in a proper sub-directory, but that's just us, feel free to go crazy with `uber-tastic-place-to-store-my-assets/things-that-go-on-the-screen/Arial.ttf`, I ain't stopping you.
 
+Font is just a fancy Texture-like class, by itself it renders NOTHING.
+So to get your Font drawn on the screen, you'll need a Text object.
 
-Now for a gotcha, if you looked in the bootstrap, you may have noticed that you don't get any methods setup or termination, this may be considered in the future but for now, just lazy initialize your stuff in step, or better yet, write your own bootstrap and share it with us.
+```ruby
+text = Moon::Text.new(font, "my uber-tastic string!")
+```
 
-So to get your font on the screen.
+Now for a gotcha, if you looked in the bootstrap, you may have noticed that you don't get any methods setup or termination, this may be considered in the future, but for now, just lazy initialize your stuff in `#step`, or better yet, write your own bootstrap and share it with us.
 
 in `scripts/load.rb` 
 ```ruby
 def step(engine, delta)
-  @font ||= Font.new('resources/fonts/Arial.ttf', 18)
-  @font.render(24, 24, 0, 'Goodbye World')
+  @text ||= begin
+    font = Moon::Font.new('resources/fonts/Arial.ttf', 18)
+    Moon::Text.new(font, "Goodbye, World")
+  end
+  @text.render(24, 24, 0)
 end
 ```
 
 Assuming all went well in the world and your house didn't explode because of a random segfault, you should see 'Goodbye World' in the top left corner of your window, in white.
 
-## But wait I WANT COLOR
-You can have color, by passing a 5th parameter to Font.
+## But wait, I WANT COLOR!
+Easy there, you can have your color, just pass a 3rd parameter to Text on creation.
+```ruby
+# signature
+text = Moon::Text.new(font, string, options)
+
+# example
+text = Moon::Text.new(font, "Goodbye, World", color: Moon::Vector4.new(0, 1, 0, 1))
+```
 
 in `scripts/load.rb` 
 ```ruby
 def step(engine, delta)
-  @font ||= Font.new('resources/fonts/Arial.ttf', 18)
-  @font.render(24, 24, 0, 'Goodbye World', Moon::Vector4.new(0, 1, 0, 1))
+  @text ||= begin
+    font = Moon::Font.new('resources/fonts/Arial.ttf', 18)
+    Moon::Text.new(font, "Goodbye, World", color: Moon::Vector4.new(0, 1, 0, 1))
+  end
+  @text.render(24, 24, 0)
 end
 ```
 
 Now you must be screaming, "WHERE IS `Moon::Color`?" the answer, there is none, there will never be one, get used to it; `Moon::Vector4` is now your `Moon::Color`.
 
 Congrats you now have a `Goodbye World` program in Moon.
+
+## Some Notes
+Text also accepts a few other options:
+```ruby
+Moon::Text.new(font, string,
+  color: Moon::Vector4, # default: Moon::Vector4.new(1, 1, 1, 1)
+  outline: Integer, # outline size, 0 will disable outlines, anything higher will create an outline, default: 0
+  outline_color: Moon::Vector4, # default: Moon::Vector4.new(0, 0, 0, 1)
+  line_height: Float, # default: 1.2
+  shader: Moon::Shader, # default: Moon::Shader.default_shader
+  align: Symbol, # either :left, :right, or :center, default: :left
+)
+```
